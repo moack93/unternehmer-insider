@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  kategorie: string;
+  datum: Date;
+  slug: string;
+  bild?: string;
+  bildAlt?: string;
+  featured?: boolean;
+  border?: boolean;
+}
+
+const { title, description, kategorie, datum, slug, bild, bildAlt, featured = false, border = true } = Astro.props;
+
+const datumStr = datum.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+
+<article class={`${border ? 'border-t pt-4' : ''}`} style={border ? 'border-color:#c8c0b4;' : ''}>
+  {bild && (
+    <a href={`/blog/${slug}`} class="block mb-3 overflow-hidden">
+      <img
+        src={bild}
+        alt={bildAlt ?? title}
+        class="w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+        style={featured ? 'height:280px;' : 'height:180px;'}
+        loading="lazy"
+      />
+    </a>
+  )}
+
+  <p class="kicker mb-1">{kategorie}</p>
+
+  <a href={`/blog/${slug}`} class="block group">
+    <h2
+      class="group-hover:opacity-70 transition-opacity"
+      style={`font-family:'Playfair Display',Georgia,serif; font-weight:${featured ? '900' : '700'}; font-size:${featured ? '1.6rem' : '1.1rem'}; line-height:1.2; color:#111111; margin-bottom:0.5rem;`}
+    >
+      {title}
+    </h2>
+  </a>
+
+  {featured && (
+    <p class="text-sm mb-2" style="color:#555555; line-height:1.6;">{description}</p>
+  )}
+
+  <p class="text-xs" style="color:#999999; font-family:'Barlow Condensed',sans-serif;">{datumStr}</p>
+</article>

@@ -1,0 +1,39 @@
+---
+import { site } from '@data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t mt-16" style="border-color:#c8c0b4; background:#f2ede4;">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div>
+        <p class="masthead text-3xl mb-2" style="color:#111111;">Unternehmer Insider</p>
+        <p class="text-xs" style="color:#888888; font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.08em;">{site.tagline}</p>
+      </div>
+
+      <div>
+        <p class="kicker mb-3">Navigation</p>
+        <ul class="space-y-1">
+          {site.nav.map(n => (
+            <li><a href={n.href} class="text-sm hover:underline" style="color:#555555;">{n.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="kicker mb-3">Rechtliches</p>
+        <ul class="space-y-1">
+          <li><a href="/impressum" class="text-sm hover:underline" style="color:#555555;">Impressum</a></li>
+          <li><a href="/datenschutz" class="text-sm hover:underline" style="color:#555555;">Datenschutz</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t mt-8 pt-6 flex items-center justify-between" style="border-color:#c8c0b4;">
+      <p class="text-xs" style="color:#999999; font-family:'Barlow Condensed',sans-serif;">© {year} {site.name}</p>
+      <p class="text-2xl font-bold" style="font-family:'Playfair Display',serif; color:#c8c0b4;">{year}</p>
+    </div>
+  </div>
+</footer>

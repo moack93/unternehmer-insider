@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import ArticleCard from '@components/ui/ArticleCard.astro';
+import { site } from '@data/site';
+
+const alle = (await getCollection('blog', e => e.data.freigabe)).sort(
+  (a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+);
+
+const featured = alle.find(a => a.data.featured) ?? alle[0];
+const rest = alle.filter(a => a.id !== featured?.id);
+const sidebar = rest.slice(0, 4);
+const weitere = rest.slice(4);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  inLanguage: 'de-DE',
+};
+---
+
+<BaseLayout title={site.name} description={site.description} path="/" schemas={[schema]}>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    {featured && (
+      <section class="mb-10">
+        <div class="text-center mb-4 border-b pb-3" style="border-color:#c8c0b4;">
+          <p class="feature-label text-2xl">
+            <span class="bold">Feature</span>
+            <span class="light"> of the day</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          <div>
+            <p class="kicker mb-2">{featured.data.kategorie}</p>
+            <a href={`/blog/${featured.id}`} class="block group">
+              <h2 class="group-hover:opacity-70 transition-opacity mb-3" style="font-family:'Playfair Display',Georgia,serif; font-weight:900; font-size:2.2rem; line-height:1.15; color:#111111;">
+                {featured.data.title}
+              </h2>
+            </a>
+            <p class="text-sm leading-relaxed mb-4" style="color:#333333;">{featured.data.description}</p>
+            <p class="text-xs" style="color:#999999; font-family:'Barlow Condensed',sans-serif;">
+              {featured.data.datum.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}
+            </p>
+          </div>
+
+          {featured.data.bild && (
+            <a href={`/blog/${featured.id}`} class="block overflow-hidden">
+              <img
+                src={featured.data.bild}
+                alt={featured.data.bildAlt ?? featured.data.title}
+                class="w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                style="height:340px;"
+                loading="eager"
+              />
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    <div class="border-t mb-8" style="border-color:#c8c0b4;"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="md:col-span-2">
+        <p class="kicker mb-4">Aktuell</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {sidebar.map(a => (
+            <ArticleCard
+              title={a.data.title}
+              description={a.data.description}
+              kategorie={a.data.kategorie}
+              datum={a.data.datum}
+              slug={a.id}
+              bild={a.data.bild}
+              bildAlt={a.data.bildAlt}
+            />
+          ))}
+        </div>
+      </div>
+
+      <aside class="border-l pl-8" style="border-color:#c8c0b4;">
+        <p class="kicker mb-4">Weitere Artikel</p>
+        <div class="space-y-5">
+          {weitere.slice(0, 5).map(a => (
+            <article class="border-t pt-4" style="border-color:#e0d9d0;">
+              <p class="kicker mb-1">{a.data.kategorie}</p>
+              <a href={`/blog/${a.id}`} class="block group">
+                <h3 class="group-hover:opacity-70 transition-opacity text-sm font-bold leading-snug mb-1" style="font-family:'Playfair Display',Georgia,serif; color:#111111;">
+                  {a.data.title}
+                </h3>
+              </a>
+              <p class="text-xs" style="color:#999999; font-family:'Barlow Condensed',sans-serif;">
+                {a.data.datum.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })}
+              </p>
+            </article>
+          ))}
+        </div>
+      </aside>
+
+    </div>
+
+    {weitere.length > 5 && (
+      <section class="mt-12">
+        <div class="border-t pt-6 mb-6" style="border-color:#c8c0b4;">
+          <p class="kicker">Alle Artikel</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {weitere.slice(5).map(a => (
+            <ArticleCard
+              title={a.data.title}
+              description={a.data.description}
+              kategorie={a.data.kategorie}
+              datum={a.data.datum}
+              slug={a.id}
+              bild={a.data.bild}
+              bildAlt={a.data.bildAlt}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+  </main>
+
+  <Footer />
+</BaseLayout>

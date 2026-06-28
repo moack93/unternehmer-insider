@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+---
+<BaseLayout title="Datenschutzerklärung" description="Datenschutzerklärung von Unternehmer Insider gemäß DSGVO." path="/datenschutz">
+  <Header />
+  <main class="mx-auto max-w-3xl px-4 py-16">
+    <h1 class="masthead text-5xl mb-8" style="color:#111111;">Datenschutz</h1>
+    <div class="prose-news space-y-6">
+      <section>
+        <h2>1. Datenschutz auf einen Blick</h2>
+        <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit deinen personenbezogenen Daten passiert, wenn du diese Website besuchst.</p>
+      </section>
+      <section>
+        <h2>2. Hosting</h2>
+        <p>Diese Website wird bei Netlify gehostet. Anbieter ist die Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, California 94107, USA. Details: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">https://www.netlify.com/privacy/</a></p>
+      </section>
+      <section>
+        <h2>3. Externe Fonts (Google Fonts)</h2>
+        <p>Diese Seite nutzt Google Fonts. Beim Aufruf stellt dein Browser eine Verbindung zu Google-Servern her. Anbieter: Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.</p>
+      </section>
+      <section>
+        <h2>4. Deine Rechte</h2>
+        <p>Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.</p>
+        <p>Bei Fragen: datenschutz@unternehmerinsider.de</p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

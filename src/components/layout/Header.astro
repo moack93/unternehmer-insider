@@ -1,0 +1,36 @@
+---
+import { site } from '@data/site';
+
+const now = new Date();
+const tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const monate = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const datumStr = `${tage[now.getDay()]} ${now.getDate()}. ${monate[now.getMonth()]} ${String(now.getFullYear()).slice(2)}`;
+---
+
+<header>
+  <div class="border-b border-stone-300" style="background:#f2ede4;">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="flex items-center justify-between py-2 text-xs" style="color:#888888; font-family:'Barlow Condensed',sans-serif; letter-spacing:0.08em; text-transform:uppercase;">
+        <span>{site.domain}</span>
+        <span>Proudly Presented</span>
+        <span>Issue {site.issue} / {datumStr}</span>
+      </div>
+
+      <div class="border-t border-b py-4 text-center" style="border-color:#c8c0b4;">
+        <a href="/" class="block">
+          <h1 class="masthead" style="font-size: clamp(3.5rem, 10vw, 7rem); color:#111111; line-height:0.95;">
+            Unternehmer Insider
+          </h1>
+        </a>
+      </div>
+
+      <nav class="flex gap-6 py-2 text-xs border-b" style="border-color:#c8c0b4; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">
+        {site.nav.map(n => (
+          <a href={n.href} class="hover:text-stone-500 transition-colors" style="color:#111111;">{n.label}</a>
+        ))}
+      </nav>
+
+    </div>
+  </div>
+</header>

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f2ede4;
+  --color-ink: #111111;
+  --color-ink-muted: #555555;
+  --color-rule: #c8c0b4;
+  --color-rule-light: #e0d9d0;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', system-ui, sans-serif;
+  --font-ui: 'Barlow Condensed', Impact, sans-serif;
+}
+
+html {
+  background-color: #f2ede4;
+  color: #111111;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #f2ede4;
+  color: #111111;
+}
+
+.masthead {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.kicker {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #555555;
+}
+
+.rule {
+  border-color: #c8c0b4;
+}
+
+.prose-news {
+  font-family: var(--font-body);
+  color: #111111;
+  line-height: 1.75;
+}
+
+.prose-news h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: #111111;
+}
+
+.prose-news h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-news p {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.prose-news ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose-news strong {
+  font-weight: 700;
+}
+
+.feature-label {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.feature-label .bold {
+  font-weight: 800;
+  color: #111111;
+}
+
+.feature-label .light {
+  font-weight: 400;
+  color: #999999;
+}
