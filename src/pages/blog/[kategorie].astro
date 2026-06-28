@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import ArticleCard from '@components/ui/ArticleCard.astro';
+
+const kategorien = ['business', 'strategie', 'unternehmertum', 'marketing', 'vertrieb'];
+
+export async function getStaticPaths() {
+  const kategorien = ['business', 'strategie', 'unternehmertum', 'marketing', 'vertrieb'];
+  return kategorien.map(k => ({ params: { kategorie: k } }));
+}
+
+const { kategorie } = Astro.params;
+const label = kategorie.charAt(0).toUpperCase() + kategorie.slice(1);
+
+const alle = (await getCollection('blog', e =>
+  e.data.freigabe && e.data.kategorie.toLowerCase() === kategorie
+)).sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime());
+---
+<BaseLayout
+  title={label}
+  description={`Alle ${label}-Artikel von Unternehmer Insider.`}
+  path={`/blog/${kategorie}`}
+>
+  <Header />
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="border-b mb-8 pb-4" style="border-color:#c8c0b4;">
+      <p class="kicker mb-1">Kategorie</p>
+      <h1 class="masthead text-4xl" style="color:#111111;">{label}</h1>
+    </div>
+    {alle.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {alle.map(a => (
+          <ArticleCard
+            title={a.data.title}
+            description={a.data.description}
+            kategorie={a.data.kategorie}
+            datum={a.data.datum}
+            slug={a.id}
+            bild={a.data.bild}
+            bildAlt={a.data.bildAlt}
+          />
+        ))}
+      </div>
+    ) : (
+      <p style="color:#888888;">Noch keine Artikel in dieser Kategorie.</p>
+    )}
+  </main>
+  <Footer />
+</BaseLayout>

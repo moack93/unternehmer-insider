@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import ArticleCard from '@components/ui/ArticleCard.astro';
+import { site } from '@data/site';
+
+const alle = (await getCollection('blog', e => e.data.freigabe)).sort(
+  (a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+);
+---
+<BaseLayout title="Alle Artikel" description="Alle Artikel von Unternehmer Insider - Business, Strategie und Unternehmertum." path="/blog">
+  <Header />
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="border-b mb-8 pb-4" style="border-color:#c8c0b4;">
+      <h1 class="masthead text-4xl" style="color:#111111;">Alle Artikel</h1>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      {alle.map(a => (
+        <ArticleCard
+          title={a.data.title}
+          description={a.data.description}
+          kategorie={a.data.kategorie}
+          datum={a.data.datum}
+          slug={a.id}
+          bild={a.data.bild}
+          bildAlt={a.data.bildAlt}
+        />
+      ))}
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
